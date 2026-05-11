@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StudySprint</title>
+</head>
+
+<body>
+
+  <h1>StudySprint</h1>
+
+  <input id="subject" placeholder="Subject">
+
+  <input id="hours" placeholder="Hours">
+
+  <button onclick="addStudy()">
+    Add
+  </button>
+
+  <div id="output"></div>
+
+  <script>
+
+    async function fetchData() {
+
+      const res = await fetch("http://localhost:5000/study")
+
+      const data = await res.json()
+
+      let output = ""
+
+      data.forEach(item => {
+
+        output += `
+          <h3>${item.subject}</h3>
+          <p>${item.hours} Hours</p>
+        `
+      })
+
+      document.getElementById("output").innerHTML = output
+    }
+
+    async function addStudy() {
+
+      const subject =
+      document.getElementById("subject").value
+
+      const hours =
+      document.getElementById("hours").value
+
+      await fetch("http://localhost:5000/study", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          subject,
+          hours
+        })
+      })
+
+      fetchData()
+    }
+
+    fetchData()
+
+  </script>
+
+</body>
+</html>
